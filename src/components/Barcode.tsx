@@ -29,7 +29,7 @@ export const Barcode = ({ value }: BarcodeProps) => {
         {pattern.map((width, index) => (
           <div
             key={index}
-            className="bg-foreground"
+            className="bg-black"
             style={{
               width: `${width}px`,
               height: `${20 + (index % 3) * 15}px`,

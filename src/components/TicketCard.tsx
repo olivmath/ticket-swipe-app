@@ -13,67 +13,64 @@ interface TicketCardProps {
 
 export const TicketCard = ({ proofSize, txHash, proofType, blockNumber, extrinsicIndex, proofCode, fee, date }: TicketCardProps) => {
   return (
-    <div className="relative bg-card border border-border rounded-lg overflow-hidden min-w-[400px] max-w-[420px] h-[200px]">
+    <div className="relative bg-white border-2 border-black rounded-lg overflow-hidden min-w-[400px] max-w-[420px] h-[200px] shadow-lg font-retro">
       {/* Main content */}
       <div className="flex h-full">
         {/* Left content - Information */}
         <div className="flex-1 p-4 pr-2">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 h-full">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 h-full text-black">
             <div>
-              <div className="text-xs text-muted-foreground mb-1">PROOF SIZE</div>
-              <div className="text-sm font-mono text-foreground">{proofSize}</div>
+              <div className="text-xs text-gray-600 mb-1 font-retro">PROOF SIZE</div>
+              <div className="text-sm font-retro text-black font-bold">{proofSize}</div>
             </div>
             
             <div>
-              <div className="text-xs text-muted-foreground mb-1">PROOF TYPE</div>
-              <div className="text-sm font-mono text-foreground uppercase">{proofType}</div>
+              <div className="text-xs text-gray-600 mb-1 font-retro">PROOF TYPE</div>
+              <div className="text-sm font-retro text-black font-bold uppercase">{proofType}</div>
             </div>
             
             <div className="col-span-2">
-              <div className="text-xs text-muted-foreground mb-1">TX HASH</div>
-              <div className="text-xs font-mono text-foreground">
+              <div className="text-xs text-gray-600 mb-1 font-retro">TX HASH</div>
+              <div className="text-xs font-retro text-black font-bold">
                 {txHash.slice(0, 20)}...{txHash.slice(-8)}
               </div>
             </div>
             
             <div>
-              <div className="text-xs text-muted-foreground mb-1">BLOCK</div>
-              <div className="text-sm font-mono text-foreground">{blockNumber}</div>
+              <div className="text-xs text-gray-600 mb-1 font-retro">BLOCK</div>
+              <div className="text-sm font-retro text-black font-bold">{blockNumber}</div>
             </div>
             
             <div>
-              <div className="text-xs text-muted-foreground mb-1">INDEX</div>
-              <div className="text-sm font-mono text-foreground">{extrinsicIndex}</div>
+              <div className="text-xs text-gray-600 mb-1 font-retro">INDEX</div>
+              <div className="text-sm font-retro text-black font-bold">{extrinsicIndex}</div>
             </div>
             
             <div>
-              <div className="text-xs text-muted-foreground mb-1">FEE</div>
-              <div className="text-sm font-mono text-foreground">{fee}</div>
+              <div className="text-xs text-gray-600 mb-1 font-retro">FEE</div>
+              <div className="text-sm font-retro text-black font-bold">{fee}</div>
             </div>
             
             <div>
-              <div className="text-xs text-muted-foreground mb-1">DATE</div>
-              <div className="text-xs font-mono text-foreground">{date}</div>
+              <div className="text-xs text-gray-600 mb-1 font-retro">DATE</div>
+              <div className="text-xs font-retro text-black font-bold">{date}</div>
             </div>
           </div>
         </div>
 
         {/* Tear line */}
-        <div className="w-px border-l border-dashed border-border mx-3"></div>
+        <div className="w-px border-l border-dashed border-black mx-3"></div>
 
         {/* Right side - Barcode */}
-        <div className="w-16 h-full flex flex-col items-center justify-center p-2">
+        <div className="w-16 h-full flex flex-col items-center justify-center p-2 bg-gray-50">
           <div className="flex-1 flex items-center">
             <Barcode value={proofCode} />
           </div>
-          <div className="text-xs font-mono text-muted-foreground mt-2 transform -rotate-90 whitespace-nowrap">
+          <div className="text-xs font-retro text-black mt-2 transform -rotate-90 whitespace-nowrap font-bold">
             {proofCode}
           </div>
         </div>
       </div>
-
-      {/* Cyber glow effect */}
-      <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5 pointer-events-none" />
     </div>
   );
 };
