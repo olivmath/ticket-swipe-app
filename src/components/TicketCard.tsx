@@ -77,8 +77,10 @@ export const TicketCard = ({ proofSize, txHash, proofType, blockNumber, extrinsi
 
         {/* Right section - Gray with barcode */}
         <div className="w-20 bg-gray-400 text-black flex flex-col items-center justify-center p-2 relative">
-          <div className="transform -rotate-90 text-xs font-bold whitespace-nowrap absolute">
-            BAR CODE HERE
+          <div className="flex-1 flex items-center justify-center">
+            <div className="transform -rotate-90">
+              <Barcode value={proofCode} />
+            </div>
           </div>
           <div className="transform -rotate-90 text-sm font-bold whitespace-nowrap absolute bottom-4">
             {proofCode}
