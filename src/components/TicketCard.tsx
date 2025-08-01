@@ -12,61 +12,75 @@ interface TicketCardProps {
 }
 
 export const TicketCard = ({ proofSize, txHash, proofType, blockNumber, extrinsicIndex, proofCode, fee, date }: TicketCardProps) => {
+  const formatDate = (dateStr: string) => {
+    const date = new Date(dateStr.split(' ')[0].split('/').reverse().join('-') + 'T' + dateStr.split(' ')[1]);
+    const time = date.toLocaleTimeString('en-US', { 
+      hour: '2-digit', 
+      minute: '2-digit',
+      hour12: true 
+    });
+    const day = date.getDate().toString().padStart(2, '0');
+    const month = date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+    const year = date.getFullYear().toString().slice(-2);
+    
+    return { time, day, month, year };
+  };
+
+  const { time, day, month, year } = formatDate(date);
+
   return (
-    <div className="relative bg-white border-2 border-black rounded-lg overflow-hidden min-w-[400px] max-w-[420px] h-[200px] shadow-lg font-retro">
-      {/* Main content */}
+    <div className="relative bg-white border-2 border-black rounded-lg overflow-hidden min-w-[600px] max-w-[620px] h-[180px] shadow-lg font-retro">
       <div className="flex h-full">
-        {/* Left content - Information */}
-        <div className="flex-1 p-4 pr-2">
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 h-full text-black">
-            <div>
-              <div className="text-xs text-gray-600 mb-1 font-retro">PROOF SIZE</div>
-              <div className="text-sm font-retro text-black font-bold">{proofSize}</div>
-            </div>
+        {/* Left section - Dark gray */}
+        <div className="w-32 bg-gray-600 text-white p-3 flex flex-col justify-between">
+          <div>
+            <div className="text-xs mb-1">BLOCK HASH</div>
+            <div className="text-sm font-bold mb-3">0x{txHash.slice(2, 8)}</div>
             
+            <div className="text-xs mb-1">TX HASH</div>
+            <div className="text-sm font-bold">0x{txHash.slice(2, 8)}</div>
+          </div>
+          
+          <div>
+            <div className="text-lg font-bold">{time}</div>
+            <div className="text-sm">{day}{month}{year}</div>
+          </div>
+        </div>
+
+        {/* Middle section - White */}
+        <div className="flex-1 p-4 flex flex-col justify-between">
+          <div className="flex justify-between items-start">
             <div>
-              <div className="text-xs text-gray-600 mb-1 font-retro">PROOF TYPE</div>
-              <div className="text-sm font-retro text-black font-bold uppercase">{proofType}</div>
+              <div className="text-orange-500 text-sm mb-1">Block Number</div>
+              <div className="text-black text-lg font-bold">{blockNumber}</div>
             </div>
-            
-            <div className="col-span-2">
-              <div className="text-xs text-gray-600 mb-1 font-retro">TX HASH</div>
-              <div className="text-xs font-retro text-black font-bold">
-                {txHash.slice(0, 20)}...{txHash.slice(-8)}
-              </div>
+            <div className="text-right">
+              <div className="text-orange-500 text-sm mb-1">Fee</div>
+              <div className="text-black text-lg font-bold">{fee}$</div>
             </div>
-            
-            <div>
-              <div className="text-xs text-gray-600 mb-1 font-retro">BLOCK</div>
-              <div className="text-sm font-retro text-black font-bold">{blockNumber}</div>
+          </div>
+          
+          <div className="text-center">
+            <div className="text-black text-2xl font-bold tracking-wider">
+              {proofType.toUpperCase()} <span className="italic">PROOF</span>
             </div>
-            
-            <div>
-              <div className="text-xs text-gray-600 mb-1 font-retro">INDEX</div>
-              <div className="text-sm font-retro text-black font-bold">{extrinsicIndex}</div>
-            </div>
-            
-            <div>
-              <div className="text-xs text-gray-600 mb-1 font-retro">FEE</div>
-              <div className="text-sm font-retro text-black font-bold">{fee}</div>
-            </div>
-            
-            <div>
-              <div className="text-xs text-gray-600 mb-1 font-retro">DATE</div>
-              <div className="text-xs font-retro text-black font-bold">{date}</div>
-            </div>
+          </div>
+          
+          <div>
+            <div className="text-orange-500 text-sm mb-1">Proof Size</div>
+            <div className="text-black text-lg font-bold">{proofSize} Bytes</div>
           </div>
         </div>
 
         {/* Tear line */}
-        <div className="w-px border-l border-dashed border-black mx-3"></div>
+        <div className="w-px border-l border-dashed border-black"></div>
 
-        {/* Right side - Barcode */}
-        <div className="w-16 h-full flex flex-col items-center justify-center p-2 bg-gray-50">
-          <div className="flex-1 flex items-center">
-            <Barcode value={proofCode} />
+        {/* Right section - Gray with barcode */}
+        <div className="w-20 bg-gray-400 text-black flex flex-col items-center justify-center p-2 relative">
+          <div className="transform -rotate-90 text-xs font-bold whitespace-nowrap absolute">
+            BAR CODE HERE
           </div>
-          <div className="text-xs font-retro text-black mt-2 transform -rotate-90 whitespace-nowrap font-bold">
+          <div className="transform -rotate-90 text-sm font-bold whitespace-nowrap absolute bottom-4">
             {proofCode}
           </div>
         </div>
