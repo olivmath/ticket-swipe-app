@@ -8,14 +8,22 @@ const generateMockTickets = () => {
     const date = new Date(baseDate);
     date.setDate(date.getDate() - i);
     
+    const blockNumber = 1756993 + i;
+    const extrinsicIndex = Math.floor(Math.random() * 10);
+    
     return {
       id: i + 1,
-      wallet: `UQBl${Math.random().toString(36).substring(2, 8)}...MBB`,
+      proofSize: `${Math.floor(Math.random() * 9000) + 1000}`,
+      txHash: `0x${Math.random().toString(16).substring(2, 10)}${Math.random().toString(16).substring(2, 42)}${Math.random().toString(16).substring(2, 26)}`,
+      proofType: ['ultraplonk', 'plonk', 'groth16'][i % 3],
+      blockNumber,
+      extrinsicIndex,
+      proofCode: `${blockNumber}-${extrinsicIndex}`,
+      fee: `0.00${Math.floor(Math.random() * 999).toString().padStart(3, '0')}`,
       date: date.toLocaleDateString('en-GB') + ' ' + date.toLocaleTimeString('en-GB', { 
         hour: '2-digit', 
         minute: '2-digit' 
       }),
-      barcodeValue: `${Math.floor(Math.random() * 9999999)}-${Math.floor(Math.random() * 9)}`,
     };
   }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 };
@@ -32,9 +40,14 @@ export const TicketsList = () => {
         {tickets.map((ticket) => (
           <div key={ticket.id} className="snap-start">
             <TicketCard
-              wallet={ticket.wallet}
+              proofSize={ticket.proofSize}
+              txHash={ticket.txHash}
+              proofType={ticket.proofType}
+              blockNumber={ticket.blockNumber}
+              extrinsicIndex={ticket.extrinsicIndex}
+              proofCode={ticket.proofCode}
+              fee={ticket.fee}
               date={ticket.date}
-              barcodeValue={ticket.barcodeValue}
             />
           </div>
         ))}
