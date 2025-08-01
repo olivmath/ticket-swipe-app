@@ -2,7 +2,6 @@ import { TicketCard } from "./TicketCard";
 
 // Mock data for demonstration
 const generateMockTickets = () => {
-  const statuses = ["Verified", "Pending", "Failed"] as const;
   const baseDate = new Date();
   
   return Array.from({ length: 20 }, (_, i) => {
@@ -12,7 +11,6 @@ const generateMockTickets = () => {
     return {
       id: i + 1,
       wallet: `UQBl${Math.random().toString(36).substring(2, 8)}...MBB`,
-      status: statuses[i % 3],
       date: date.toLocaleDateString('en-GB') + ' ' + date.toLocaleTimeString('en-GB', { 
         hour: '2-digit', 
         minute: '2-digit' 
@@ -35,7 +33,6 @@ export const TicketsList = () => {
           <div key={ticket.id} className="snap-start">
             <TicketCard
               wallet={ticket.wallet}
-              status={ticket.status}
               date={ticket.date}
               barcodeValue={ticket.barcodeValue}
             />
